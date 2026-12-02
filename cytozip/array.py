@@ -196,7 +196,7 @@ def array2cz(
     probe_col='probe_id',
     chrom_col='chrom',
     value_cols=('beta',),
-    keep_IDs = False,
+    keep_ids = False,
     quantize_bits=None,
     quantize_range=(0.0, 1.0),
     ext='.cz',
@@ -228,8 +228,11 @@ def array2cz(
     value_cols : tuple of str
         Numeric columns from ``df`` to store. Order is preserved in the
         per-sample .cz header.
-    keep_IDs : bool
-        If True, probe ID's are saved in manifest.
+    keep_ids : bool
+        If True, also write ``probe_col`` to the reference .cz, in its
+        position in ``manifest`` (first, for a manifest that starts with
+        it). This shifts the column numbers of the other columns, e.g. for
+        ``czip query -q``. No effect without ``output_reference``.
     quantize_bits : int or None
         ``None`` (default): store float columns as float32 (raw).
         ``8`` or ``16``: linearly quantize float columns over
@@ -301,7 +304,7 @@ def array2cz(
 
     # ---- Optional reference .cz (row-aligned probe metadata) -------------
     ref_extra_cols = [c for c in manifest.columns
-                      if c not in (probe_col if not keep_IDs else None, chrom_col)]
+                      if c not in (probe_col if not keep_ids else None, chrom_col)]
     if output_reference is not None and ref_extra_cols:
         _write_reference_cz(output_reference, manifest, chrom_col,
                             ref_extra_cols, chrom_groups)
