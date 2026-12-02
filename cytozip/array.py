@@ -196,7 +196,7 @@ def array2cz(
     probe_col='probe_id',
     chrom_col='chrom',
     value_cols=('beta',),
-    keep_IDs = False
+    keep_IDs = False,
     quantize_bits=None,
     quantize_range=(0.0, 1.0),
     ext='.cz',
